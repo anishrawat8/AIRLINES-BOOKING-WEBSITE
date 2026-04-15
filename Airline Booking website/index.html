@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyWay Airlines – Book Your Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></link>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="showPage('home')">✈ SkyWay<span>Airlines</span></a>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+        <li><a href="#" onclick="showPage('flights')" id="nav-flights">Flights</a></li>
+        <li><a href="#" onclick="showPage('booking')" id="nav-booking">Booking</a></li>
+        <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+        <li><a href="#" onclick="showPage('admin')" id="nav-admin">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div id="nav-auth-btns">
+          <button class="btn btn-outline btn-sm" onclick="openAuth('login')">Log In</button>
+          <button class="btn btn-primary btn-sm" onclick="openAuth('register')">Sign Up</button>
+        </div>
+        <div id="nav-user-info" class="hidden nav-user" onclick="toggleUserMenu()">
+          <div class="nav-avatar" id="nav-avatar-initial">U</div>
+          <span id="nav-username" style="font-size:0.9rem;font-weight:500"></span>
+          <span style="font-size:0.7rem;margin-left:4px;color:var(--sky-gray)">▼</span>
+        </div>
+      </div>
+      <div class="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+ 
+</div>
+
+<!-- ============================================================
+     HOME PAGE
+     ============================================================ -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="plane-anim" style="top:20%">✈</div>
+    <div class="plane-anim" style="top:45%;animation-delay:-7s">✈</div>
+    <div class="plane-anim" style="top:75%;animation-delay:-14s">✈</div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">✦ The Sky is Not the Limit</div>
+        <h1 class="display">Fly Beyond<br>the <span class="text-gold">Horizon</span></h1>
+        <p class="subhead" style="max-width:480px;margin-top:1rem">Book premium flights to 200+ destinations worldwide. Seamless travel, unbeatable prices.</p>
+        <div class="hero-stats">
+          <div class="hero-stat-item"><strong>200+</strong><span>Destinations</span></div>
+          <div class="hero-stat-item"><strong>50K+</strong><span>Happy Travelers</span></div>
+          <div class="hero-stat-item"><strong>99%</strong><span>On-time Rate</span></div>
+        </div>
+      </div>
+
+      <!-- Inline search form -->
+      <div class="search-card">
+        <div class="search-tabs">
+          <div class="search-tab active" onclick="setTripType('one-way',this)">One Way</div>
+          <div class="search-tab" onclick="setTripType('round-trip',this)">Round Trip</div>
+          <div class="search-tab" onclick="setTripType('multi-city',this)">Multi-City</div>
+        </div>
+        <div class="search-grid" id="main-search-form">
+          <div class="form-group">
+            <label class="form-label">From</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🛫</span>
+              <select class="form-control" id="from-city">
+                <option value="">Select city</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex" style="justify-content:center;padding-bottom:0.1rem">
+            <div class="search-swap" onclick="swapCities()" title="Swap cities">⇄</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">To</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🛬</span>
+              <select class="form-control" id="to-city">
+                <option value="">Select city</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Departure</label>
+            <div class="input-with-icon">
+              <span class="input-icon">📅</span>
+              <input type="date" class="form-control" id="dep-date" style="padding-left:2.5rem">
+            </div>
+          </div>
+          <div class="form-group" id="return-date-group" style="display:none">
+            <label class="form-label">Return</label>
+            <div class="input-with-icon">
+              <span class="input-icon">📅</span>
+              <input type="date" class="form-control" id="ret-date" style="padding-left:2.5rem">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Passengers</label>
+            <select class="form-control" id="passengers">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+              <option value="5">5 Passengers</option>
+              <option value="6">6 Passengers</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Class</label>
+            <select class="form-control" id="travel-class">
+              <option value="economy">Economy</option>
+              <option value="premium">Premium Economy</option>
+              <option value="business">Business</option>
+              <option value="first">First Class</option>
+            </select>
+          </div>
+          <div class="form-group" style="justify-content:flex-end">
+            <label class="form-label" style="opacity:0">_</label>
+            <button class="btn btn-gold btn-lg" onclick="searchFlights()" style="width:100%">
+              🔍 Search Flights
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Why SkyWay?</span>
+        <h2 class="headline">Travel Smarter, Not Harder</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">💺</span>
+          <h3>Comfort First</h3>
+          <p>Wide seats, legroom-guaranteed, and in-flight entertainment on every route.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💳</span>
+          <h3>Best Price Promise</h3>
+          <p>We match or beat any competitor price. Book with full confidence.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🔄</span>
+          <h3>Free Cancellation</h3>
+          <p>Plans change. Cancel up to 24h before departure at no charge.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🌍</span>
+          <h3>Global Network</h3>
+          <p>200+ destinations across 6 continents. Your world, connected.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📱</span>
+          <h3>Digital Boarding</h3>
+          <p>Skip the queues. Mobile boarding passes and instant check-in.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🎯</span>
+          <h3>Loyalty Points</h3>
+          <p>Earn SkyMiles on every flight. Redeem for free upgrades and tickets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Destinations -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Top Routes</span>
+        <h2 class="headline">Popular Destinations</h2>
+      </div>
+      <div class="grid-3" id="popular-destinations"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo" style="font-size:1.3rem;margin-bottom:1rem;display:block">✈ SkyWay Airlines</div>
+          <p style="color:var(--sky-gray);font-size:0.88rem;line-height:1.6;max-width:260px">Premium air travel connecting people and places since 1994. Your journey, our passion.</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:1rem;font-size:0.9rem;font-weight:600">Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Sustainability</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom:1rem;font-size:0.9rem;font-weight:600">Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Baggage</a></li>
+            <li><a href="#">Refunds</a></li>
+            <li><a href="#">Flight Status</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom:1rem;font-size:0.9rem;font-weight:600">Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 SkyWay Airlines. All rights reserved.</p>
+        <p>Made with ❤ for travelers worldwide</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     FLIGHTS PAGE
+     ============================================================ -->
+<div id="page-flights" class="page">
+  <div class="container" style="padding-top:2rem;padding-bottom:4rem">
+    <h2 class="headline mb-3">Search Flights</h2>
+
+    <!-- Compact search bar -->
+    <div class="card mb-3">
+      <div class="search-grid">
+        <div class="form-group">
+          <label class="form-label">From</label>
+          <select class="form-control" id="f-from"></select>
+        </div>
+        <div class="flex" style="justify-content:center;align-items:flex-end;padding-bottom:0.1rem">
+          <div class="search-swap" onclick="swapFlightCities()">⇄</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">To</label>
+          <select class="form-control" id="f-to"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" class="form-control" id="f-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Passengers</label>
+          <select class="form-control" id="f-pax">
+            <option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Class</label>
+          <select class="form-control" id="f-class">
+            <option value="economy">Economy</option>
+            <option value="premium">Premium Economy</option>
+            <option value="business">Business</option>
+            <option value="first">First Class</option>
+          </select>
+        </div>
+        <div class="form-group" style="justify-content:flex-end">
+          <label class="form-label" style="opacity:0">_</label>
+          <button class="btn btn-primary" onclick="doFlightSearch()" style="width:100%">Search</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <label>Sort by:</label>
+      <select class="filter-select" id="sort-by" onchange="applySortFilter()">
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="duration-asc">Duration: Shortest</option>
+        <option value="depart-asc">Departure: Earliest</option>
+        <option value="depart-desc">Departure: Latest</option>
+      </select>
+      <label style="margin-left:1rem">Filter:</label>
+      <select class="filter-select" id="filter-stops" onchange="applySortFilter()">
+        <option value="all">All Flights</option>
+        <option value="direct">Direct Only</option>
+        <option value="1stop">1 Stop</option>
+      </select>
+      <select class="filter-select" id="filter-class-f" onchange="applySortFilter()">
+        <option value="all">All Classes</option>
+        <option value="economy">Economy</option>
+        <option value="business">Business</option>
+        <option value="first">First Class</option>
+      </select>
+    </div>
+
+    <!-- Results -->
+    <div id="flight-results">
+      <div class="no-results">
+        <span class="emoji">✈</span>
+        <h3 style="margin-bottom:0.5rem">Search for Flights</h3>
+        <p>Use the form above or the search on the home page to find available flights.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     BOOKING PAGE
+     ============================================================ -->
+<div id="page-booking" class="page">
+  <div class="container" style="padding-top:2rem;padding-bottom:4rem;max-width:860px">
+    <h2 class="headline mb-3">Complete Your Booking</h2>
+
+    <!-- Steps indicator -->
+    <div class="booking-steps" id="booking-steps">
+      <div class="booking-step active" id="step-indicator-1">
+        <span class="step-num">1</span>
+        <span class="step-label">Passengers</span>
+      </div>
+      <div class="booking-step" id="step-indicator-2">
+        <span class="step-num">2</span>
+        <span class="step-label">Seats</span>
+      </div>
+      <div class="booking-step" id="step-indicator-3">
+        <span class="step-num">3</span>
+        <span class="step-label">Review</span>
+      </div>
+      <div class="booking-step" id="step-indicator-4">
+        <span class="step-num">4</span>
+        <span class="step-label">Payment</span>
+      </div>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="booking-progress" style="width:25%"></div></div>
+
+    <!-- Selected flight summary -->
+    <div class="card mb-3" id="selected-flight-summary">
+      <p style="color:var(--sky-gray);text-align:center">No flight selected. <a href="#" onclick="showPage('flights')" style="color:var(--sky-bright)">Search for flights →</a></p>
+    </div>
+
+    <!-- Step 1: Passenger Details -->
+    <div class="step-content active" id="step-1">
+      <div class="card">
+        <h3 style="margin-bottom:1.5rem">Passenger Details</h3>
+        <div id="passenger-forms"></div>
+        <div class="flex-between mt-3">
+          <div></div>
+          <button class="btn btn-primary" onclick="nextStep(2)">Continue to Seat Selection →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Seat Selection -->
+    <div class="step-content" id="step-2">
+      <div class="card">
+        <h3>Select Your Seats</h3>
+        <p class="text-muted mt-1" style="font-size:0.88rem">Select <span id="seats-needed">1</span> seat(s). Click an available seat to select it.</p>
+
+        <div class="seat-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:rgba(245,166,35,0.5);border:1.5px solid var(--sky-gold)"></div>First Class</div>
+          <div class="legend-item"><div class="legend-dot" style="background:rgba(45,125,210,0.3);border:1.5px solid var(--sky-accent)"></div>Available</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--sky-accent)"></div>Selected</div>
+          <div class="legend-item"><div class="legend-dot" style="background:rgba(255,255,255,0.06)"></div>Occupied</div>
+        </div>
+
+        <!-- Seat map header -->
+        <div style="display:flex;justify-content:center;gap:6px;margin-bottom:8px;font-size:0.75rem;color:var(--sky-gray)">
+          <span style="width:24px"></span>
+          <span style="width:36px;text-align:center">A</span>
+          <span style="width:36px;text-align:center">B</span>
+          <span style="width:36px;text-align:center">C</span>
+          <span style="width:24px"></span>
+          <span style="width:36px;text-align:center">D</span>
+          <span style="width:36px;text-align:center">E</span>
+          <span style="width:36px;text-align:center">F</span>
+        </div>
+
+        <div class="seat-map-container">
+          <div class="seat-map" id="seat-map"></div>
+        </div>
+
+        <div id="selected-seats-display" style="margin-top:1rem;font-size:0.9rem;color:var(--sky-gray)">No seats selected</div>
+
+        <div class="flex-between mt-3">
+          <button class="btn btn-outline" onclick="prevStep(1)">← Back</button>
+          <button class="btn btn-primary" onclick="nextStep(3)">Continue to Review →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Review -->
+    <div class="step-content" id="step-3">
+      <div class="card">
+        <h3 style="margin-bottom:1.5rem">Review Your Booking</h3>
+        <div id="booking-review"></div>
+        <div class="flex-between mt-3">
+          <button class="btn btn-outline" onclick="prevStep(2)">← Back</button>
+          <button class="btn btn-primary" onclick="nextStep(4)">Proceed to Payment →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Payment -->
+    <div class="step-content" id="step-4">
+      <div class="card">
+        <h3>Secure Payment</h3>
+
+        <div class="payment-methods" id="payment-methods">
+          <div class="payment-method selected" data-method="card" onclick="selectPayment('card',this)">
+            <span class="pm-icon">💳</span><span>Credit / Debit</span>
+          </div>
+          <div class="payment-method" data-method="upi" onclick="selectPayment('upi',this)">
+            <span class="pm-icon">📱</span><span>UPI</span>
+          </div>
+          <div class="payment-method" data-method="netbanking" onclick="selectPayment('netbanking',this)">
+            <span class="pm-icon">🏦</span><span>Net Banking</span>
+          </div>
+          <div class="payment-method" data-method="wallet" onclick="selectPayment('wallet',this)">
+            <span class="pm-icon">👛</span><span>Wallet</span>
+          </div>
+        </div>
+
+        <!-- Card form -->
+        <div id="payment-card-form">
+          <div class="form-group mb-3">
+            <label class="form-label">Card Number</label>
+            <input type="text" class="form-control" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+          </div>
+          <div class="form-group mb-3">
+            <label class="form-label">Cardholder Name</label>
+            <input type="text" class="form-control" id="card-name" placeholder="As on card">
+          </div>
+          <div class="card-input-row">
+            <div class="form-group">
+              <label class="form-label">Expiry Date</label>
+              <input type="text" class="form-control" id="card-expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV</label>
+              <input type="text" class="form-control" id="card-cvv" placeholder="•••" maxlength="3" type="password">
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI form -->
+        <div id="payment-upi-form" class="hidden">
+          <div class="form-group mb-3">
+            <label class="form-label">UPI ID</label>
+            <input type="text" class="form-control" id="upi-id" placeholder="yourname@upi">
+          </div>
+        </div>
+
+        <!-- Net Banking -->
+        <div id="payment-netbanking-form" class="hidden">
+          <div class="form-group mb-3">
+            <label class="form-label">Select Bank</label>
+            <select class="form-control" id="bank-select">
+              <option>SBI – State Bank of India</option>
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>Axis Bank</option>
+              <option>Kotak Mahindra Bank</option>
+              <option>Punjab National Bank</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Wallet -->
+        <div id="payment-wallet-form" class="hidden">
+          <div class="form-group mb-3">
+            <label class="form-label">Select Wallet</label>
+            <select class="form-control" id="wallet-select">
+              <option>Paytm</option><option>PhonePe</option>
+              <option>Amazon Pay</option><option>Mobikwik</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="payment-total-summary" style="margin-top:1.5rem"></div>
+
+        <div class="flex-between mt-3">
+          <button class="btn btn-outline" onclick="prevStep(3)">← Back</button>
+          <button class="btn btn-gold btn-lg" onclick="confirmPayment()" id="pay-btn">
+            🔒 Pay & Confirm Booking
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONFIRMATION PAGE
+     ============================================================ -->
+<div id="page-confirmation" class="page">
+  <div class="container" style="padding-top:2rem;padding-bottom:4rem">
+    <div style="text-align:center;margin-bottom:3rem">
+      <div style="font-size:4rem;margin-bottom:1rem">🎉</div>
+      <h2 class="headline">Booking Confirmed!</h2>
+      <p class="text-muted mt-1">Your booking is confirmed. A confirmation has been saved to your account.</p>
+    </div>
+
+    <!-- Ticket -->
+    <div class="ticket" id="confirmation-ticket"></div>
+
+    <div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="downloadTicket()">📥 Download Ticket (PDF)</button>
+      <button class="btn btn-outline" onclick="showPage('home')">🏠 Back to Home</button>
+      <button class="btn btn-outline" onclick="showPage('flights')">✈ Search More Flights</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTACT PAGE
+     ============================================================ -->
+<div id="page-contact" class="page">
+  <div class="container" style="padding-top:2rem;padding-bottom:4rem">
+    <div class="section-header" style="text-align:left;margin-bottom:2rem">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 class="headline">Contact Us</h2>
+      <p class="text-muted" style="margin-top:0.5rem">We're here 24/7 to help with your travel needs.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4 style="margin-bottom:0.25rem">Phone Support</h4>
+            <p style="color:var(--sky-gray);font-size:0.88rem">+91 1800-SKYWAY (24/7)<br>International: +1 800 759 929</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <h4 style="margin-bottom:0.25rem">Email Us</h4>
+            <p style="color:var(--sky-gray);font-size:0.88rem">support@skyway-airlines.com<br>bookings@skyway-airlines.com</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4 style="margin-bottom:0.25rem">Head Office</h4>
+            <p style="color:var(--sky-gray);font-size:0.88rem">SkyWay Tower, Terminal 2<br>Indira Gandhi Intl Airport, New Delhi 110037</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">💬</div>
+          <div>
+            <h4 style="margin-bottom:0.25rem">Live Chat</h4>
+            <p style="color:var(--sky-gray);font-size:0.88rem">Available on the app & website<br>Avg. response time: 2 minutes</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:1.5rem">Send a Message</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="grid-2" style="gap:1rem">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-control" id="c-fname" placeholder="John">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-control" id="c-lname" placeholder="Doe">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="c-email" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-control" id="c-subject">
+              <option>Flight Inquiry</option>
+              <option>Booking Issue</option>
+              <option>Cancellation & Refunds</option>
+              <option>Baggage</option>
+              <option>Special Assistance</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" id="c-message" rows="4" placeholder="How can we help you?"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="sendContactForm()">Send Message ✈</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADMIN PANEL
+     ============================================================ -->
+<div id="page-admin" class="page">
+  <div class="container" style="padding-top:2rem;padding-bottom:4rem">
+    <div class="flex-between mb-3">
+      <h2 class="headline">Admin Panel</h2>
+      <span class="badge badge-blue">⚙ Administrator</span>
+    </div>
+
+    <div class="admin-layout">
+      <!-- Sidebar -->
+      <div class="admin-sidebar">
+        <p style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--sky-gray);font-weight:600">Navigation</p>
+        <ul class="admin-nav">
+          <li><a href="#" class="active" onclick="showAdminPanel('dashboard',this)">📊 Dashboard</a></li>
+          <li><a href="#" onclick="showAdminPanel('flights-mgmt',this)">✈ Manage Flights</a></li>
+          <li><a href="#" onclick="showAdminPanel('bookings-mgmt',this)">🎫 Manage Bookings</a></li>
+          <li><a href="#" onclick="showAdminPanel('users-mgmt',this)">👥 Users</a></li>
+          <li><a href="#" onclick="showAdminPanel('add-flight',this)">➕ Add Flight</a></li>
+        </ul>
+      </div>
+
+      <!-- Admin content -->
+      <div class="admin-content">
+
+        <!-- Dashboard -->
+        <div class="admin-panel active" id="admin-dashboard">
+          <h3 style="margin-bottom:1.5rem">Dashboard Overview</h3>
+          <div class="stats-grid" id="admin-stats"></div>
+          <div class="card mt-3">
+            <h4 style="margin-bottom:1rem">Recent Bookings</h4>
+            <div class="data-table-wrap">
+              <table class="data-table" id="recent-bookings-table">
+                <thead><tr><th>PNR</th><th>Passenger</th><th>Route</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody id="recent-bookings-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manage Flights -->
+        <div class="admin-panel" id="admin-flights-mgmt">
+          <h3 style="margin-bottom:1.5rem">Manage Flights</h3>
+          <div class="data-table-wrap">
+            <table class="data-table" id="flights-table">
+              <thead><tr><th>Flight</th><th>Route</th><th>Departs</th><th>Arrives</th><th>Price</th><th>Seats</th><th>Actions</th></tr></thead>
+              <tbody id="flights-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Manage Bookings -->
+        <div class="admin-panel" id="admin-bookings-mgmt">
+          <h3 style="margin-bottom:1.5rem">All Bookings</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>PNR</th><th>Passenger</th><th>Flight</th><th>Route</th><th>Seats</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody id="all-bookings-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Users -->
+        <div class="admin-panel" id="admin-users-mgmt">
+          <h3 style="margin-bottom:1.5rem">Registered Users</h3>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Bookings</th></tr></thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Flight -->
+        <div class="admin-panel" id="admin-add-flight">
+          <h3 style="margin-bottom:1.5rem">Add New Flight</h3>
+          <div class="card">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div class="form-group">
+                <label class="form-label">Airline Name</label>
+                <input type="text" class="form-control" id="af-airline" placeholder="e.g. IndiGo">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Flight Number</label>
+                <input type="text" class="form-control" id="af-flightno" placeholder="e.g. 6E-201">
+              </div>
+              <div class="form-group">
+                <label class="form-label">From</label>
+                <select class="form-control" id="af-from"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">To</label>
+                <select class="form-control" id="af-to"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Departure Time</label>
+                <input type="time" class="form-control" id="af-depart">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Arrival Time</label>
+                <input type="time" class="form-control" id="af-arrive">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Duration (e.g. 2h 30m)</label>
+                <input type="text" class="form-control" id="af-duration" placeholder="2h 30m">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Economy Price (₹)</label>
+                <input type="number" class="form-control" id="af-price" placeholder="4500">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Seats Available</label>
+                <input type="number" class="form-control" id="af-seats" placeholder="120">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Stops</label>
+                <select class="form-control" id="af-stops">
+                  <option value="direct">Non-stop</option>
+                  <option value="1stop">1 Stop</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-3">
+              <button class="btn btn-primary" onclick="addFlight()">➕ Add Flight</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     AUTH MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="auth-modal" onclick="closeAuthOnOverlay(event)">
+  <div class="modal modal-inner">
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:2rem;margin-bottom:0.5rem">✈</div>
+      <h2 style="font-size:1.4rem;font-weight:700">SkyWay Airlines</h2>
+    </div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</div>
+      <div class="modal-tab" id="tab-register" onclick="switchAuthTab('register')">Register</div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="modal-form active" id="form-login">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" id="login-email" placeholder="you@example.com">
+        <span class="form-error" id="login-email-err">Please enter a valid email</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" id="login-password" placeholder="••••••••">
+        <span class="form-error" id="login-pass-err">Password required</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:0.5rem" onclick="doLogin()">Login →</button>
+      <p style="text-align:center;font-size:0.85rem;color:var(--sky-gray)">Don't have an account? <a href="#" onclick="switchAuthTab('register')" style="color:var(--sky-bright)">Sign up</a></p>
+    </div>
+
+    <!-- Register Form -->
+    <div class="modal-form" id="form-register">
+      <div class="grid-2" style="gap:1rem">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-control" id="reg-fname" placeholder="John">
+          <span class="form-error" id="reg-fname-err">Required</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-control" id="reg-lname" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" id="reg-email" placeholder="you@example.com">
+        <span class="form-error" id="reg-email-err">Valid email required</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input type="tel" class="form-control" id="reg-phone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" id="reg-password" placeholder="Min. 6 characters">
+        <span class="form-error" id="reg-pass-err">Min. 6 characters required</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="reg-confirm" placeholder="Repeat password">
+        <span class="form-error" id="reg-confirm-err">Passwords do not match</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:0.5rem" onclick="doRegister()">Create Account →</button>
+      <p style="text-align:center;font-size:0.85rem;color:var(--sky-gray)">Already have an account? <a href="#" onclick="switchAuthTab('login')" style="color:var(--sky-bright)">Login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<!-- Scroll to top -->
+<div class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script src="script.js"></script>
+</body>
+</html>
